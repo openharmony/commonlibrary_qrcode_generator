@@ -31,6 +31,7 @@ if (os_level != "mini") {
   }
 
   common_sources = [
+    "../../../frameworks/barcode_generator.cpp",
     "../../../frameworks/qrcode_generator.cpp",
     "../../../frameworks/qrcode_item.cpp",
     "../../../frameworks/qrcode_mask.cpp",
@@ -39,6 +40,20 @@ if (os_level != "mini") {
     "../../../frameworks/qrcode_string.cpp",
     "../../../frameworks/qrcode_version.cpp",
   ]
+
+  ohos_unittest("BarcodeGeneratorTest") {
+    module_out_path = module_output_path
+
+    sources = common_sources
+    sources += [ "barcode_generator_test.cpp" ]
+
+    configs = [ ":module_private_config" ]
+
+    external_deps = [
+      "bounds_checking_function:libsec_static",
+      "googletest:gtest_main",
+    ]
+  }
 
   ohos_unittest("QrcodeGeneratorTest") {
     module_out_path = module_output_path
@@ -129,6 +144,7 @@ group("unittest") {
   testonly = true
   if (os_level != "mini") {
     deps = [
+      ":BarcodeGeneratorTest",
       ":QrcodeGeneratorTest",
       ":QrcodeVersionTest",
       ":QrcodeItemTest",

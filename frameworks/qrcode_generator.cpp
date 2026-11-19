@@ -415,6 +415,7 @@ QrcodeImage *QrcodeImageEncodeString(const char *text, QRCODE_ECC qrEcc)
 
     if (QrcodeStrToItemList(text, list) < 0) {
         QrcodeItemListFree(list);
+        QrcodeFree(list);
         return nullptr;
     }
     QrcodeImage *qrImg = QrcodeImageEncodeMask(list);

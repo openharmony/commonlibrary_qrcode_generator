@@ -17,6 +17,7 @@
 #define __QRCODE_GENERATOR_H__
 #include <stdint.h>
 #include <stddef.h>
+#include <stdbool.h>
 
 #if defined(__cplusplus)
 extern "C" {
@@ -35,7 +36,7 @@ typedef struct {
 
 #define QRCODE_VERSION_MAX 40
 
-typedef struct {
+typedef struct QrcodeImage {
     int32_t version;
     uint32_t width;
     uint8_t *data;
@@ -48,6 +49,19 @@ bool QrcodeGetModule(const QrcodeImage *qrCode, int32_t xPos, int32_t yPos);
 void QrcodeImageFree(QrcodeImage *qrImage);
 
 void QrcodeMemInitHooks(const QrcodeMemHooks *hooks);
+
+#define BARCODE_MAX_PAYLOAD_LEN 64
+
+typedef struct BarcodeImage {
+    uint32_t width;
+    uint8_t *data;
+} BarcodeImage;
+
+BarcodeImage *BarcodeImageEncodeString(const char *text);
+
+bool BarcodeGetModule(const BarcodeImage *barcode, uint32_t xPos);
+
+void BarcodeImageFree(BarcodeImage *barcode);
 
 #if defined(__cplusplus)
 }

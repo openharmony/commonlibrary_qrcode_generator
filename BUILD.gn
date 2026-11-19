@@ -23,6 +23,7 @@ config("libqrcodegen_config") {
 
 qrcodegen_sources = [
   "frameworks/qrcode_generator.cpp",
+  "frameworks/barcode_generator.cpp",
   "frameworks/qrcode_item.cpp",
   "frameworks/qrcode_mask.cpp",
   "frameworks/qrcode_string.cpp",
