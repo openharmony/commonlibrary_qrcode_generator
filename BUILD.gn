@@ -67,7 +67,7 @@ if (defined(ohos_lite)) {
     public_configs = [ ":libqrcodegen_config" ]
     part_name = "qrcode_generator"
     subsystem_name = "commonlibrary"
-    if (is_arkui_x) {
+    if (is_arkui_x || is_mac) {
       deps = [ "//third_party/bounds_checking_function:libsec_static" ]
     } else {
       external_deps = [ "bounds_checking_function:libsec_shared" ]
